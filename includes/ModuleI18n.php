@@ -94,16 +94,6 @@ class ModuleI18n {
 			return $metadata;
 		}
 
-		// Divi can register our module (and so fire `block_type_metadata`)
-		// before the main plugin file's own `plugins_loaded` callback has
-		// run -- e.g. if something else loads this class directly. Make
-		// sure the .mo is bound before any `__()` call below, since a
-		// domain not yet loaded silently falls back to the English source
-		// string for the rest of that request.
-		if ( ! is_textdomain_loaded( 'd5-module-openstreetmap' ) && defined( 'D5_OSM_BASENAME' ) ) {
-			load_plugin_textdomain( 'd5-module-openstreetmap', false, dirname( D5_OSM_BASENAME ) . '/languages/' );
-		}
-
 		$metadata = self::translate_labels_recursive( $metadata );
 
 		$default_attrs = self::$translatable_defaults[ $metadata['name'] ] ?? [];

@@ -262,8 +262,8 @@ class D5ModuleOpenstreetmap implements DependencyInterface {
 				// Traductions JS (libellés/descriptions de module.json, chaînes de
 				// edit.tsx — voir src/translate.ts). On charge notre .mo nous-mêmes,
 				// pour la locale déterminée à CET instant précis, plutôt que de lire
-				// `get_translations_for_domain()` (l'état global déjà chargé sur
-				// `plugins_loaded`) : Divi appelle `switch_to_locale( $user_locale )`
+				// `get_translations_for_domain()` (l'état global déjà chargé
+				// par WordPress) : Divi appelle `switch_to_locale( $user_locale )`
 				// juste avant d'enregistrer les package builds
 				// (PackageBuildManager::register_divi_package_builds()) si la locale
 				// de l'utilisateur diffère de celle du site — ce qui change la locale

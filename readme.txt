@@ -2,7 +2,7 @@
 Contributors: Florent73
 Tags: divi, divi-5, openstreetmap, maps, leaflet
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.0.0
 Requires PHP: 8.1
 License: GPL v2 or later
@@ -113,7 +113,7 @@ traits for rendering, styles, classnames, and script data.
 Text domain: `d5-module-openstreetmap`. French (`fr_FR`) ships by default in `languages/`.
 
 * Front-end strings (PHP rendering, map init script) use standard `__()`/`esc_html__()`,
-  loaded via `load_plugin_textdomain()`.
+  loaded automatically by WordPress from the `Domain Path` plugin header.
 * `module.json` labels/descriptions used by PHP rendering are translated by
   `includes/ModuleI18n.php`, hooked on the `block_type_metadata` core filter.
 * The Visual Builder settings panel consumes `module.json` directly in JavaScript,

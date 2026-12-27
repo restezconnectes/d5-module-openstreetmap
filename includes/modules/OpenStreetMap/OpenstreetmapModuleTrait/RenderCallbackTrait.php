@@ -240,8 +240,8 @@ trait RenderCallbackTrait {
 		} catch ( \Exception $e ) {
 			// Log l'erreur pour le debug
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'D5 OSM: Erreur dans render_callback: ' . $e->getMessage() );
-				error_log( 'D5 OSM: Stack trace: ' . $e->getTraceAsString() );
+				error_log( 'D5 OSM: Erreur dans render_callback: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only runs when WP_DEBUG is enabled.
+				error_log( 'D5 OSM: Stack trace: ' . $e->getTraceAsString() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only runs when WP_DEBUG is enabled.
 			}
 			
 			// Retourner un message d'erreur visible en mode debug
